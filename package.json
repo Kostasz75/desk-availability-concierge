@@ -1,0 +1,23 @@
+{
+  "name": "desk-availability-concierge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @desk-concierge/api\" \"npm run dev -w @desk-concierge/web\"",
+    "build": "npm run build -w @desk-concierge/api && npm run build -w @desk-concierge/web",
+    "typecheck": "npm run typecheck -w @desk-concierge/api && npm run typecheck -w @desk-concierge/web",
+    "start:api": "npm run start -w @desk-concierge/api"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "devDependencies": {
+    "concurrently": "latest"
+  }
+}
